@@ -1,1 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple E-Commerce | Sale & Buy</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        body{
+            background:#f4f6f8;
+        }
+        header{
+            background:#0d6efd;
+            color:white;
+            padding:15px;
+            text-align:center;
+        }
+        .container{
+            max-width:1100px;
+            margin:auto;
+            padding:20px;
+        }
+        .products{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:20px;
+        }
+        .card{
+            background:white;
+            border-radius:10px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+            padding:15px;
+            text-align:center;
+        }
+        .card img{
+            width:100%;
+            height:180px;
+            object-fit:cover;
+            border-radius:8px;
+        }
+        .card h3{
+            margin:10px 0;
+        }
+        .price{
+            font-size:18px;
+            color:green;
+            font-weight:bold;
+        }
+        button{
+            background:#0d6efd;
+            color:white;
+            border:none;
+            padding:10px 15px;
+            margin-top:10px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+        button:hover{
+            background:#084298;
+        }
+        .cart{
+            margin-top:30px;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+        }
+        .cart h2{
+            margin-bottom:10px;
+        }
+        .cart-item{
+            display:flex;
+            justify-content:space-between;
+            margin-bottom:8px;
+        }
+        footer{
+            margin-top:30px;
+            text-align:center;
+            padding:15px;
+            background:#222;
+            color:white;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Mini E-Commerce Store</h1>
+    <p>Simple Sale & Buy Project (One Page)</p>
+</header>
+
+<div class="container">
+
+    <h2>Products</h2>
+    <div class="products">
+        <div class="card">
+            <img src="https://via.placeholder.com/300x200" alt="Product">
+            <h3>Smart Watch</h3>
+            <p class="price">₹1999</p>
+            <button onclick="addToCart('Smart Watch',1999)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/300x200" alt="Product">
+            <h3>Headphones</h3>
+            <p class="price">₹1499</p>
+            <button onclick="addToCart('Headphones',1499)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/300x200" alt="Product">
+            <h3>Mobile Phone</h3>
+            <p class="price">₹9999</p>
+            <button onclick="addToCart('Mobile Phone',9999)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="cart">
+        <h2>Cart</h2>
+        <div id="cartItems"></div>
+        <hr>
+        <h3>Total: ₹<span id="total">0</span></h3>
+        <button onclick="buyNow()">Buy Now</button>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2025 Simple E-Commerce Project</p>
+</footer>
+
+<script>
+    let total = 0;
+
+    function addToCart(name, price){
+        let cartItems = document.getElementById('cartItems');
+        let item = document.createElement('div');
+        item.className = 'cart-item';
+        item.innerHTML = `<span>${name}</span><span>₹${price}</span>`;
+        cartItems.appendChild(item);
+
+        total += price;
+        document.getElementById('total').innerText = total;
+    }
+
+    function buyNow(){
+        if(total === 0){
+            alert('Your cart is empty');
+        }else{
+            alert('Order placed successfully! Total: ₹' + total);
+            document.getElementById('cartItems').innerHTML = '';
+            document.getElementById('total').innerText = 0;
+            total = 0;
+        }
+    }
+</script>
+
+</body>
+</html>
 
